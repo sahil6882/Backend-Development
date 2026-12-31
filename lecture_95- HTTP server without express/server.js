@@ -22,14 +22,21 @@ const server = http.createServer((req, res) =>{// http.createServerse se server 
 // console.log("Res")
 
 // small project for shooes and mobile  // Generall known as api
-let url = req.url;
+let { url , method} = req;
 
 if(url === "/"){
     res.end("<h1>Welcom to ecommerse website<h1>")
 }
-else if(url === "/shoes"){
+else if(url === "/shoes" && method ==="GET"){
 res.setHeader("content-type" , "application/json")
 res.end(JSON.stringify(shoes))
+}
+else if(url === "/shoes" && method ==="POST"){
+// how to recive body in node.js
+req.on("data" , (chunks) => {
+shoes.push(JSON.parse(chunks.toString())) // toString isliye kiya kyu data buffer mai aa raha tha
+})
+res.end("shoes added");
 }
 else if(url === "/phones"){
 res.setHeader("content-type" , "application/json")
@@ -46,7 +53,7 @@ else{
 // res.setHeader("content-type" , "text/plain")
 // res.setHeader("content-type" , "application/json")
 
-res.end(JSON.stringify({name : "sahil " , age : 21}))
+// res.end(JSON.stringify({name : "sahil " , age : 21}))
 console.log("Request has arrived")
 
 }) 
