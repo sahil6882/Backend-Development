@@ -1,2 +1,0 @@
-// function createUser(){}
-function updateUser(){}
